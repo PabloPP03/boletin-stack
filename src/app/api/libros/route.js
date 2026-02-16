@@ -1,0 +1,11 @@
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+import { createClient } from '@supabase/supabase-js';
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+export async function GET(request) {
+    const {data: body, error} = await supabase.from("libros").select("*")
+
+    return new Response(JSON.stringify(body),{status: 200});
+}
+
